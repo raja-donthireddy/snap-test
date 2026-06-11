@@ -1,0 +1,16 @@
+#!/bin/bash
+# slpy wrapper — runs slpy via the Docker image
+# Dev container: runs slpy from the container's /usr/local/bin (auto-detected)
+# Host: spins up a fresh container with the current dir mounted
+
+if [ -d /app/pygen ]; then
+    # Dev container (auto-detected)
+    exec /usr/local/bin/slpy "$@"
+else
+    # Docker — spin up a fresh container with current dir mounted
+    exec docker run --rm \
+        -v "$(pwd):/workspace" -w /workspace \
+        --entrypoint "" \
+        ghcr.io/snap-developers/sl-procode:latest \
+        slpy "$@"
+fi
